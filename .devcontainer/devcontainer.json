@@ -1,0 +1,34 @@
+{
+  "name": "fools-dev",
+  "dockerFile": "Dockerfile",
+  "updateRemoteUserUID": false,
+  "remoteUser": "vscode",
+  "runArgs": [
+    "--userns=keep-id:uid=1000,gid=1000",
+    "--security-opt", "label=disable"
+  ],
+  "features": {
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers-extra/features/mise:1": {},
+    "ghcr.io/devcontainer-community/devcontainer-features/neovim.io:1": { "version": "0.12.6" },
+    "ghcr.io/devcontainer-community/devcontainer-features/lazygit:1": {},
+    "ghcr.io/devcontainer-community/devcontainer-features/delta:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "hverlin.mise-vscode"
+      ]
+    }
+  },
+  "mounts": [
+    "source=${localEnv:SSH_AUTH_SOCK},target=/ssh-agent,type=bind"
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached,Z",
+  "workspaceFolder": "/workspace",
+  "containerEnv": {},
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": "/ssh-agent"
+  },
+  "postCreateCommand": "bash .devcontainer/post-create.sh"
+}
