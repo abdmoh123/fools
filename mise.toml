@@ -1,6 +1,10 @@
 [tools]
 uv = "latest"
 
+[tasks.restore]
+description = "Install dependencies"
+run = "uv sync --dev"
+
 [tasks.ruff]
 description = "Run ruff linter"
 run = "ruff check ."
@@ -19,6 +23,10 @@ hide = true
 [tasks.check-format]
 description = "Check if code is formatted"
 run = "ruff format --check"
+
+[tasks.format]
+description = "Format the project"
+run = "ruff format && ruff check --fix"
 
 [tasks.lint]
 description = "Run linters"
