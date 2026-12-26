@@ -5,6 +5,10 @@ uv = "latest"
 description = "Install dependencies"
 run = "uv sync --dev"
 
+[tasks.build]
+description = "Build the python wheel"
+run = "uv build"
+
 [tasks.ruff]
 description = "Run ruff linter"
 run = "ruff check ."
