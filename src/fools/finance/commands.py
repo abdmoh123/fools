@@ -12,6 +12,7 @@ from fools.finance.calculator import (
     calc_monthly_target,
     deflate_value,
 )
+from fools.finance.utils import print_decimal_dp
 
 app = typer.Typer()
 
@@ -31,7 +32,7 @@ def compound(
         years: Number of years to compound
         monthly_contribution: Optional monthly contribution value, defaults to 0
     """
-    print(
+    print_decimal_dp(
         calc_compound_result(
             Decimal(initial_value),
             Decimal(percent_rate),
@@ -56,7 +57,7 @@ def monthly_target(
         years: Number of years to reach target
         initial_value: Optional starting value compounding from, defaults to 0
     """
-    print(
+    print_decimal_dp(
         calc_monthly_target(
             Decimal(desired_target),
             Decimal(percent_rate),
@@ -104,7 +105,7 @@ def deflate(
         inflation_rate: The currency average yearly inflation rate
         years: Number of years to deflate the input value to
     """
-    print(
+    print_decimal_dp(
         deflate_value(Decimal(value), Decimal(inflation_rate), Decimal(years))
     )
 
@@ -126,7 +127,7 @@ def payoff_years(
         interest_rate: The interest rate of the debt/loan
         monthly_payment: How much per month is being paid off
     """
-    print(
+    print_decimal_dp(
         calc_debt_payoff_years(
             Decimal(initial_debt),
             Decimal(interest_rate),
@@ -148,7 +149,7 @@ def payoff_monthly(
         interest_rate: The interest rate of the debt/loan
         years: Target number of years to pay off the debt/loan
     """
-    print(
+    print_decimal_dp(
         calc_debt_monthly_payments(
             Decimal(initial_debt), Decimal(interest_rate), Decimal(years)
         )
