@@ -20,7 +20,7 @@ app = typer.Typer()
 def compound(
     initial_value: Annotated[float, typer.Argument()],
     percent_rate: Annotated[float, typer.Argument()],
-    years: Annotated[int, typer.Argument()],
+    years: Annotated[float, typer.Argument()],
     monthly_contribution: Annotated[float, typer.Option()] = 0,
 ) -> None:
     """Compound interest calculator command.
@@ -35,7 +35,7 @@ def compound(
         calc_compound_result(
             Decimal(initial_value),
             Decimal(percent_rate),
-            years,
+            Decimal(years),
             Decimal(monthly_contribution),
         )
     )
@@ -45,7 +45,7 @@ def compound(
 def monthly_target(
     desired_target: Annotated[float, typer.Argument()],
     percent_rate: Annotated[float, typer.Argument()],
-    years: Annotated[int, typer.Argument()],
+    years: Annotated[float, typer.Argument()],
     initial_value: Annotated[float, typer.Option()] = 0,
 ) -> None:
     """Minimum monthly contributions target calculator command.
@@ -60,7 +60,7 @@ def monthly_target(
         calc_monthly_target(
             Decimal(desired_target),
             Decimal(percent_rate),
-            years,
+            Decimal(years),
             Decimal(initial_value),
         )
     )
@@ -95,7 +95,7 @@ def investment_time(
 def deflate(
     value: Annotated[float, typer.Argument()],
     inflation_rate: Annotated[float, typer.Argument()],
-    years: Annotated[int, typer.Argument()],
+    years: Annotated[float, typer.Argument()],
 ) -> None:
     """Deflates the current value of money to its past value.
 
@@ -104,7 +104,9 @@ def deflate(
         inflation_rate: The currency average yearly inflation rate
         years: Number of years to deflate the input value to
     """
-    print(deflate_value(Decimal(value), Decimal(inflation_rate), years))
+    print(
+        deflate_value(Decimal(value), Decimal(inflation_rate), Decimal(years))
+    )
 
 
 @app.command()
@@ -137,7 +139,7 @@ def payoff_years(
 def payoff_monthly(
     initial_debt: Annotated[float, typer.Argument()],
     interest_rate: Annotated[float, typer.Argument()],
-    years: Annotated[int, typer.Argument()],
+    years: Annotated[float, typer.Argument()],
 ) -> None:
     """Calculate monthly payment required to pay off debt.
 
@@ -148,6 +150,6 @@ def payoff_monthly(
     """
     print(
         calc_debt_monthly_payments(
-            Decimal(initial_debt), Decimal(interest_rate), years
+            Decimal(initial_debt), Decimal(interest_rate), Decimal(years)
         )
     )

@@ -1,4 +1,4 @@
-"""Calculators relating to finance."""
+"""Calculation functions relating to finance."""
 
 from decimal import Decimal
 
@@ -6,7 +6,7 @@ from decimal import Decimal
 def calc_compound_result(
     initial_value: Decimal,
     percent_rate: Decimal,
-    years: int,
+    years: Decimal,
     monthly_contribution: Decimal | None = None,
 ) -> Decimal:
     """Calculate the compound result of an investment.
@@ -31,20 +31,25 @@ def calc_compound_result(
         Decimal(1) / Decimal(12)
     )
 
-    # The nested loop gives a more granular and accurate result
+    total_months = years * 12
+    whole_months = int(total_months)
+
+    # The loop gives a more granular and accurate result
     current_value = initial_value
-    for _ in range(years):
-        for __ in range(12):
-            current_value = (
-                current_value * percent_multiplier + monthly_contribution
-            )
-    return current_value
+    for _ in range(whole_months):
+        current_value = (
+            current_value * percent_multiplier + monthly_contribution
+        )
+
+    # Compounding growth is applied for the remaining time
+    months_left = total_months - whole_months
+    return current_value * percent_multiplier**months_left
 
 
 def calc_monthly_target(
     desired_target: Decimal,
     percent_rate: Decimal,
-    years: int,
+    years: Decimal,
     initial_value: Decimal | None = None,
 ) -> Decimal:
     """Calculate how much you need to pay monthly to reach a desired target.
@@ -100,7 +105,7 @@ def calc_investment_time(
         current_value = calc_compound_result(
             initial_value,
             percent_rate,
-            years,
+            Decimal(years),
             monthly_contribution=monthly_contribution,
         )
 
@@ -108,7 +113,7 @@ def calc_investment_time(
 
 
 def deflate_value(
-    value: Decimal, inflation_rate: Decimal, years: int
+    value: Decimal, inflation_rate: Decimal, years: Decimal
 ) -> Decimal:
     """Reverses compound interest to give the value of money in the past.
 
@@ -152,7 +157,7 @@ def calc_debt_payoff_years(
         current_debt = calc_compound_result(
             initial_debt,
             inflation_rate,
-            years,
+            Decimal(years),
             monthly_contribution=-monthly_payment,
         )
 
@@ -160,7 +165,7 @@ def calc_debt_payoff_years(
 
 
 def calc_debt_monthly_payments(
-    initial_debt: Decimal, inflation_rate: Decimal, years: int
+    initial_debt: Decimal, inflation_rate: Decimal, years: Decimal
 ) -> Decimal:
     """Calculate monthly payment required to pay off debt.
 
