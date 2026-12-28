@@ -10,6 +10,7 @@ import plotext as plt
 
 from fools.finance.calculator import calc_compound_result
 from fools.finance.models.numeric import Numerical
+from fools.finance.models.point2d import Point2D
 
 
 def _plot_line_graph(
@@ -75,3 +76,21 @@ def plot_projection_line_graph(
         x_data=years_to_plot,
         title="Value projection",
     )
+
+
+def plot_2D_line_graph(
+    data: Sequence[Point2D],
+    title: str = "",
+    theme: str = "dark",
+) -> None:
+    """Plots a given list of 2D points to a line graph.
+
+    Args:
+        data: A sequence of 2D data points
+        title: The title of the figure/plot, empty by default
+        theme: The theme of the plot, defaults to dark
+    """
+    x_data = list(map(lambda p: p.x, data))
+    y_data = list(map(lambda p: p.y, data))
+
+    _plot_line_graph(x_data=x_data, y_data=y_data, title=title, theme=theme)
