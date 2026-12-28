@@ -4,6 +4,7 @@ from decimal import Decimal
 from typing import Annotated
 
 import typer
+
 from fools.finance.calculator import (
     calc_compound_result,
     calc_debt_monthly_payments,

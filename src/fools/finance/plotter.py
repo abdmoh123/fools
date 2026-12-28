@@ -7,13 +7,14 @@ from collections.abc import Sequence
 from decimal import Decimal
 
 import plotext as plt
+
 from fools.finance.calculator import calc_compound_result
-from fools.finance.types import Numeric
+from fools.finance.models.numeric import Numerical
 
 
 def _plot_line_graph(
-    y_data: Sequence[Numeric],
-    x_data: Sequence[Numeric] | None = None,
+    y_data: Sequence[Numerical],
+    x_data: Sequence[Numerical] | None = None,
     title: str = "",
     theme: str = "dark",
 ) -> None:
