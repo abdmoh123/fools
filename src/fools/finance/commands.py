@@ -12,6 +12,7 @@ from fools.finance.calculator import (
     calc_monthly_target,
     deflate_value,
 )
+from fools.finance.plotter import plot_projection_line_graph
 from fools.finance.utils import print_decimal_dp
 
 app = typer.Typer()
@@ -153,4 +154,31 @@ def payoff_monthly(
         calc_debt_monthly_payments(
             Decimal(initial_debt), Decimal(interest_rate), Decimal(years)
         )
+    )
+
+
+@app.command()
+def plot_investment(
+    percent_rate: Annotated[float, typer.Argument()],
+    years: Annotated[float, typer.Argument()],
+    num_segments: Annotated[int, typer.Option()] = 100,
+    initial_value: Annotated[float, typer.Option()] = 0,
+    monthly_contribution: Annotated[float, typer.Option()] = 0,
+) -> None:
+    """Plots a line graph showing an estimated investment projection.
+
+    Args:
+        percent_rate: The percent rate of the investment
+        years: Number of years the money is invested for
+        num_segments: Controls how detailed the plot will be, defaults to 100
+        initial_value: The initial value of the investment, defaults to 0
+        monthly_contribution: The monthly contribution to the investment,
+            defaults to 0
+    """
+    plot_projection_line_graph(
+        Decimal(percent_rate),
+        Decimal(years),
+        num_segments,
+        Decimal(initial_value),
+        Decimal(monthly_contribution),
     )

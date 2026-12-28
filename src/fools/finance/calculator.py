@@ -15,7 +15,8 @@ def calc_compound_result(
         initial_value: The initial value of the investment
         percent_rate: The percent rate of the investment
         years: The number of years to calculate the result for
-        monthly_contribution: The monthly contribution to the investment
+        monthly_contribution: The monthly contribution to the investment,
+            defaults to 0
 
     Returns:
         The compound result of the investment
