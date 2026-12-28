@@ -17,6 +17,9 @@ def _plot_line_graph(
     title: str = "",
     theme: str = "dark",
 ) -> None:
+    if x_data is not None and len(y_data) != len(x_data):
+        raise ValueError("X and Y data sequences have unequal length!")
+
     fig = plt.figure
     _ = fig.clear()
 
