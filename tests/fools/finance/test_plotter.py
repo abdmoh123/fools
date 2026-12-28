@@ -32,12 +32,12 @@ def _fake_calc(
 )
 def test_plot_projection_line_graph(
     mock_calc: MagicMock, mock_plot_line: MagicMock
-):
+) -> None:
     """Tests the data processing when plotting the projection plots."""
-    percent_rate = Decimal(0.1)
-    years = Decimal(30)
+    percent_rate = Decimal("0.1")
+    years = Decimal("30")
     num_segments = 31
-    initial_value = Decimal(1000)
+    initial_value = Decimal("1000")
 
     plot_projection_line_graph(percent_rate, years, num_segments, initial_value)
 
@@ -52,5 +52,5 @@ def test_plot_projection_line_graph(
             initial_value=initial_value,
             percent_rate=percent_rate,
             years=value,
-            monthly_contribution=Decimal(0),
+            monthly_contribution=Decimal("0"),
         )

@@ -9,11 +9,11 @@ from fools.finance import calculator
 
 def test_calc_compound_result_no_monthly() -> None:
     """Test case for a compound result with no monthly contribution."""
-    init_value = Decimal(100)
-    percent_rate = Decimal(0.05)
-    years = Decimal(3)
+    init_value = Decimal("100")
+    percent_rate = Decimal("0.05")
+    years = Decimal("3")
 
-    result = Decimal(115.7625)
+    result = Decimal("115.7625")
 
     assert result == pytest.approx(
         calculator.calc_compound_result(init_value, percent_rate, years)
@@ -22,12 +22,12 @@ def test_calc_compound_result_no_monthly() -> None:
 
 def test_calc_compound_result_with_monthly() -> None:
     """Test case for a compound result with a regular monthly contribution."""
-    init_value = Decimal(100)
-    percent_rate = Decimal(0.05)
-    years = Decimal(3)
-    monthly_contribution = Decimal(10)
+    init_value = Decimal("100")
+    percent_rate = Decimal("0.05")
+    years = Decimal("3")
+    monthly_contribution = Decimal("10")
 
-    result = Decimal(502.6555)
+    result = Decimal("502.6555")
 
     assert result == pytest.approx(
         calculator.calc_compound_result(
@@ -38,26 +38,26 @@ def test_calc_compound_result_with_monthly() -> None:
 
 def test_calc_monthly_target() -> None:
     """Test how much per month to reach 100k in 10 years."""
-    desired_target = Decimal(100000)
-    percent_rate = Decimal(0.1)
-    years = Decimal(10)
+    desired_target = Decimal("100000")
+    percent_rate = Decimal("0.1")
+    years = Decimal("10")
 
-    # expected_result = Decimal(475.3439)
+    # expected_result = Decimal("475.3439")
     monthly_result = calculator.calc_monthly_target(
         desired_target, percent_rate, years
     )
     compound_result = calculator.calc_compound_result(
-        Decimal(0), percent_rate, years, monthly_result
+        Decimal("0"), percent_rate, years, monthly_result
     )
     assert desired_target == pytest.approx(compound_result)
 
 
 def test_calc_investment_time() -> None:
     """Test how long to invest for to reach a desired value."""
-    desired_value = Decimal(100000)
-    percent_rate = Decimal(0.1)
-    initial_value = Decimal(0)
-    monthly_contribution = Decimal(1000)
+    desired_value = Decimal("100000")
+    percent_rate = Decimal("0.1")
+    initial_value = Decimal("0")
+    monthly_contribution = Decimal("1000")
 
     years = Decimal(
         calculator.calc_investment_time(
@@ -78,11 +78,11 @@ def test_calc_investment_time() -> None:
 
 def test_deflate_value() -> None:
     """Test how much currency is worth in the past."""
-    value = Decimal(100)
-    inflation_rate = Decimal(0.1)
-    years = Decimal(10)
+    value = Decimal("100")
+    inflation_rate = Decimal("0.1")
+    years = Decimal("10")
 
-    actual_value = Decimal(38.5543)
+    actual_value = Decimal("38.5543")
     result = calculator.deflate_value(value, inflation_rate, years)
 
     assert actual_value == pytest.approx(result)
@@ -92,9 +92,9 @@ def test_deflate_value() -> None:
 
 def test_calc_debt_payoff_years() -> None:
     """Test how long it takes to pay off debt."""
-    initial_debt = Decimal(40000)
-    inflation_rate = Decimal(0.09)
-    monthly_payment = Decimal(1000)
+    initial_debt = Decimal("40000")
+    inflation_rate = Decimal("0.09")
+    monthly_payment = Decimal("1000")
 
     expected_years = 4
     actual_years = calculator.calc_debt_payoff_years(
@@ -106,11 +106,11 @@ def test_calc_debt_payoff_years() -> None:
 
 def test_calc_debt_monthly_payments() -> None:
     """Test how much monthly payment is required to pay off debt."""
-    initial_debt = Decimal(40000)
-    inflation_rate = Decimal(0.09)
-    years = Decimal(4)
+    initial_debt = Decimal("40000")
+    inflation_rate = Decimal("0.09")
+    years = Decimal("4")
 
-    expected_payments = Decimal(988.7444)
+    expected_payments = Decimal("988.7444")
     actual_payments = calculator.calc_debt_monthly_payments(
         initial_debt, inflation_rate, years
     )
