@@ -1,4 +1,4 @@
-"""Calculation functions relating to finance."""
+"""Calculation functions relating to compounding interest."""
 
 from decimal import Decimal
 

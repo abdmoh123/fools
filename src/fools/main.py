@@ -2,11 +2,13 @@
 
 import typer
 
-import fools.finance.commands as finance_commands
+import fools.calcs.commands as calc_commands
+import fools.plotting.commands as plot_commands
 
 app = typer.Typer()
 
-app.add_typer(finance_commands.app, name="finance")
+app.add_typer(calc_commands.app, name="calc")
+app.add_typer(plot_commands.app, name="plot")
 
 
 if __name__ == "__main__":

@@ -1,10 +1,11 @@
 # pyright: reportUnknownMemberType=false
+
 """Tests for the finance.calculator module."""
 
 from decimal import Decimal
 
 import pytest
-from fools.finance import calculator
+from fools.calcs import interest
 
 
 def test_calc_compound_result_no_monthly() -> None:
@@ -16,7 +17,7 @@ def test_calc_compound_result_no_monthly() -> None:
     result = Decimal("115.7625")
 
     assert result == pytest.approx(
-        calculator.calc_compound_result(init_value, percent_rate, years)
+        interest.calc_compound_result(init_value, percent_rate, years)
     )
 
 
@@ -30,7 +31,7 @@ def test_calc_compound_result_with_monthly() -> None:
     result = Decimal("502.6555")
 
     assert result == pytest.approx(
-        calculator.calc_compound_result(
+        interest.calc_compound_result(
             init_value, percent_rate, years, monthly_contribution
         )
     )
@@ -43,10 +44,10 @@ def test_calc_monthly_target() -> None:
     years = Decimal("10")
 
     # expected_result = Decimal("475.3439")
-    monthly_result = calculator.calc_monthly_target(
+    monthly_result = interest.calc_monthly_target(
         desired_target, percent_rate, years
     )
-    compound_result = calculator.calc_compound_result(
+    compound_result = interest.calc_compound_result(
         Decimal("0"), percent_rate, years, monthly_result
     )
     assert desired_target == pytest.approx(compound_result)
@@ -60,14 +61,14 @@ def test_calc_investment_time() -> None:
     monthly_contribution = Decimal("1000")
 
     years = Decimal(
-        calculator.calc_investment_time(
+        interest.calc_investment_time(
             desired_value, percent_rate, initial_value, monthly_contribution
         )
     )
-    compound_result = calculator.calc_compound_result(
+    compound_result = interest.calc_compound_result(
         initial_value, percent_rate, years, monthly_contribution
     )
-    compound_result_before = calculator.calc_compound_result(
+    compound_result_before = interest.calc_compound_result(
         initial_value, percent_rate, years - 1, monthly_contribution
     )
     assert (
@@ -83,7 +84,7 @@ def test_deflate_value() -> None:
     years = Decimal("10")
 
     actual_value = Decimal("38.5543")
-    result = calculator.deflate_value(value, inflation_rate, years)
+    result = interest.deflate_value(value, inflation_rate, years)
 
     assert actual_value == pytest.approx(result)
     # Check if function is reversible
@@ -97,7 +98,7 @@ def test_calc_debt_payoff_years() -> None:
     monthly_payment = Decimal("1000")
 
     expected_years = 4
-    actual_years = calculator.calc_debt_payoff_years(
+    actual_years = interest.calc_debt_payoff_years(
         initial_debt, inflation_rate, monthly_payment
     )
 
@@ -111,7 +112,7 @@ def test_calc_debt_monthly_payments() -> None:
     years = Decimal("4")
 
     expected_payments = Decimal("988.7444")
-    actual_payments = calculator.calc_debt_monthly_payments(
+    actual_payments = interest.calc_debt_monthly_payments(
         initial_debt, inflation_rate, years
     )
 

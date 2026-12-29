@@ -8,9 +8,9 @@ from decimal import Decimal
 
 import plotext as plt
 
-from fools.finance.calculator import calc_compound_result
-from fools.finance.models.numeric import Numerical
-from fools.finance.models.point2d import Point2D
+from fools.calcs.interest import calc_compound_result
+from fools.models.numeric import Numerical
+from fools.models.point2d import Point2D
 
 
 def _plot_line_graph(
@@ -90,7 +90,7 @@ def plot_2D_line_graph(
         title: The title of the figure/plot, empty by default
         theme: The theme of the plot, defaults to dark
     """
-    x_data = list(map(lambda p: p.x, data))
-    y_data = list(map(lambda p: p.y, data))
+    x_data: list[Numerical] = list(map(lambda p: p.x, data))
+    y_data: list[Numerical] = list(map(lambda p: p.y, data))
 
     _plot_line_graph(x_data=x_data, y_data=y_data, title=title, theme=theme)

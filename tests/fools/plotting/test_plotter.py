@@ -7,7 +7,7 @@ from decimal import Decimal
 from unittest.mock import MagicMock, patch
 
 import plotext as plt
-from fools.finance.plotter import plot_projection_line_graph
+from fools.plotting.plotter import plot_projection_line_graph
 
 
 def test_plotext() -> None:
@@ -24,9 +24,9 @@ def _fake_calc(
     return _years
 
 
-@patch("fools.finance.plotter._plot_line_graph", autospec=True)
+@patch("fools.plotting.plotter._plot_line_graph", autospec=True)
 @patch(
-    "fools.finance.plotter.calc_compound_result",
+    "fools.plotting.plotter.calc_compound_result",
     side_effect=_fake_calc,
     autospec=True,
 )

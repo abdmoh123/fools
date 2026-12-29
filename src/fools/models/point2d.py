@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import override
 
-from fools.finance.models.numeric import Numeric, Numerical
+from fools.models.numeric import Numeric, Numerical
 
 
 @dataclass(frozen=True, slots=True)
