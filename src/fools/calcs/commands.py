@@ -19,7 +19,7 @@ app = typer.Typer()
 
 
 @app.command()
-def compound(
+def compounded_result(
     initial_value: Annotated[float, typer.Argument()],
     percent_rate: Annotated[float, typer.Argument()],
     years: Annotated[float, typer.Argument()],
@@ -94,7 +94,7 @@ def investment_time(
 
 
 @app.command()
-def deflate(
+def deflated_result(
     value: Annotated[float, typer.Argument()],
     inflation_rate: Annotated[float, typer.Argument()],
     years: Annotated[float, typer.Argument()],
@@ -138,7 +138,7 @@ def payoff_years(
 
 
 @app.command()
-def payoff_monthly(
+def payoff_minimum(
     initial_debt: Annotated[float, typer.Argument()],
     interest_rate: Annotated[float, typer.Argument()],
     years: Annotated[float, typer.Argument()],
