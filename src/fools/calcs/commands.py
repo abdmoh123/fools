@@ -15,7 +15,7 @@ from fools.calcs.interest import (
 )
 from fools.utils import print_decimal_dp
 
-app = typer.Typer()
+app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()

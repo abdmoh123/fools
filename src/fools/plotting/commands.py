@@ -7,7 +7,7 @@ import typer
 
 from fools.plotting.plotter import plot_projection_line_graph
 
-app = typer.Typer()
+app = typer.Typer(no_args_is_help=True)
 
 
 @app.command()
