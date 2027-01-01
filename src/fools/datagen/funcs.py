@@ -4,6 +4,7 @@ import csv
 from collections.abc import Sequence
 from decimal import Decimal
 from pathlib import Path
+from typing import TextIO
 
 from fools.calcs.interest import calc_compound_result
 from fools.models.numeric import RawNumeric
@@ -54,6 +55,26 @@ def generate_projection_data(
     ]
 
 
+def create_csv(data: Sequence[Point2D], source: TextIO) -> None:
+    """Creates a csv format in the given source.
+
+    The source could be a string buffer, a file, or stdout.
+
+    Args:
+        data: The dataset to write
+        source: Where the data is written to (in csv format)
+    """
+    prepared_dataset: list[dict[str, RawNumeric]] = [
+        {"time": p.x.value, "value": p.y.value} for p in data
+    ]
+
+    writer = csv.DictWriter(
+        source, fieldnames=prepared_dataset[0].keys(), lineterminator="\n"
+    )
+    writer.writeheader()
+    writer.writerows(prepared_dataset)
+
+
 def write_to_csv(data: Sequence[Point2D], file_path: Path) -> None:
     """Writes a given 2D point dataset to a csv file.
 
@@ -73,11 +94,5 @@ def write_to_csv(data: Sequence[Point2D], file_path: Path) -> None:
     except (OSError, RuntimeError) as e:
         raise ValueError(f"Unresolvable path: {file_path}") from e
 
-    prepared_dataset: list[dict[str, RawNumeric]] = [
-        {"time": p.x.value, "value": p.y.value} for p in data
-    ]
-
     with open(resolved_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=prepared_dataset[0].keys())
-        writer.writeheader()
-        writer.writerows(prepared_dataset)
+        create_csv(data, f)
