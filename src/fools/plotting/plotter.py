@@ -8,7 +8,7 @@ from decimal import Decimal
 
 import plotext as plt
 
-from fools.calcs.interest import calc_compound_result
+from fools.datagen.funcs import generate_projection_data
 from fools.models.numeric import RawNumeric
 from fools.models.point2d import Point2D
 
@@ -45,6 +45,7 @@ def plot_projection_line_graph(
     num_segments: int,
     initial_value: Decimal | None = None,
     monthly_contribution: Decimal | None = None,
+    theme: str = "dark",
 ) -> None:
     """Plots a line graph projection of wealth that compounds.
 
@@ -55,26 +56,16 @@ def plot_projection_line_graph(
         initial_value: The initial value of the investment, defaults to 0
         monthly_contribution: The monthly contribution to the investment,
             defaults to 0
+        theme: The theme of the plot, defaults to dark
     """
-    initial_value = initial_value or Decimal("0")
-    monthly_contribution = monthly_contribution or Decimal("0")
+    compounding_dataset = generate_projection_data(
+        percent_rate, years, num_segments, initial_value, monthly_contribution
+    )
 
-    x_width = years / (num_segments - 1)
-    years_to_plot = [i * x_width for i in range(num_segments)]
-    compounding_values = [
-        calc_compound_result(
-            initial_value,
-            percent_rate,
-            year,
-            monthly_contribution,
-        )
-        for year in years_to_plot
-    ]
-
-    _plot_line_graph(
-        y_data=compounding_values,
-        x_data=years_to_plot,
+    plot_2D_line_graph(
+        compounding_dataset,
         title="Value projection",
+        theme=theme,
     )
 
 

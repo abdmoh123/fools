@@ -26,7 +26,7 @@ def _fake_calc(
 
 @patch("fools.plotting.plotter._plot_line_graph", autospec=True)
 @patch(
-    "fools.plotting.plotter.calc_compound_result",
+    "fools.datagen.funcs.calc_compound_result",
     side_effect=_fake_calc,
     autospec=True,
 )
@@ -43,7 +43,7 @@ def test_plot_projection_line_graph(
 
     expected = [Decimal(i) for i in range(num_segments)]
     mock_plot_line.assert_called_once_with(
-        y_data=expected, x_data=expected, title="Value projection"
+        y_data=expected, x_data=expected, title="Value projection", theme="dark"
     )
 
     for value in expected:
