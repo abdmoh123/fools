@@ -9,13 +9,13 @@ from decimal import Decimal
 import plotext as plt
 
 from fools.calcs.interest import calc_compound_result
-from fools.models.numeric import Numerical
+from fools.models.numeric import RawNumeric
 from fools.models.point2d import Point2D
 
 
 def _plot_line_graph(
-    y_data: Sequence[Numerical],
-    x_data: Sequence[Numerical] | None = None,
+    y_data: Sequence[RawNumeric],
+    x_data: Sequence[RawNumeric] | None = None,
     title: str = "",
     theme: str = "dark",
 ) -> None:
@@ -90,7 +90,9 @@ def plot_2D_line_graph(
         title: The title of the figure/plot, empty by default
         theme: The theme of the plot, defaults to dark
     """
-    x_data: list[Numerical] = list(map(lambda p: p.x, data))
-    y_data: list[Numerical] = list(map(lambda p: p.y, data))
+    # NOTE: Numeric values must be converted to the underlying value so plotext
+    # can use it
+    x_data: list[RawNumeric] = list(map(lambda p: p.x.value, data))
+    y_data: list[RawNumeric] = list(map(lambda p: p.y.value, data))
 
     _plot_line_graph(x_data=x_data, y_data=y_data, title=title, theme=theme)
