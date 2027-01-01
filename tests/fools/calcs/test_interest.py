@@ -81,12 +81,12 @@ def test_deflate_value() -> None:
     inflation_rate = Decimal("0.1")
     years = Decimal("10")
 
-    actual_value = Decimal("38.5543")
-    result = interest.deflate_value(value, inflation_rate, years)
+    expected_value = Decimal("38.5543")
+    actual_value = interest.deflate_value(value, inflation_rate, years)
 
-    assert actual_value == pytest.approx(result)
+    assert expected_value == pytest.approx(actual_value)
     # Check if function is reversible
-    assert result * (1 + inflation_rate) ** years == pytest.approx(value)
+    assert actual_value * (1 + inflation_rate) ** years == pytest.approx(value)
 
 
 def test_calc_debt_payoff_years() -> None:

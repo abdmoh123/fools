@@ -42,7 +42,6 @@ def test_plot_projection_line_graph(
     plot_projection_line_graph(percent_rate, years, num_segments, initial_value)
 
     expected = [Decimal(i) for i in range(num_segments)]
-    print(expected)
     mock_plot_line.assert_called_once_with(
         y_data=expected, x_data=expected, title="Value projection"
     )
