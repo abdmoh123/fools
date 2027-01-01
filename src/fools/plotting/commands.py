@@ -14,7 +14,7 @@ app = typer.Typer(no_args_is_help=True)
 _min_years: float = 0.0833333333
 
 
-@app.command()
+@app.command(no_args_is_help=True)
 def projection(
     percent_rate: Annotated[float, typer.Argument(ge=0.0)],
     years: Annotated[float, typer.Argument(ge=_min_years)],

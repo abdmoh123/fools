@@ -18,7 +18,7 @@ from fools.utils import print_decimal_dp
 app = typer.Typer(no_args_is_help=True)
 
 
-@app.command()
+@app.command(no_args_is_help=True)
 def compounded_result(
     initial_value: Annotated[float, typer.Argument(ge=0.0)],
     percent_rate: Annotated[float, typer.Argument(ge=0.0)],
@@ -43,7 +43,7 @@ def compounded_result(
     )
 
 
-@app.command()
+@app.command(no_args_is_help=True)
 def monthly_target(
     desired_target: Annotated[float, typer.Argument(ge=0.0)],
     percent_rate: Annotated[float, typer.Argument(ge=0.0)],
@@ -68,7 +68,7 @@ def monthly_target(
     )
 
 
-@app.command()
+@app.command(no_args_is_help=True)
 def investment_time(
     desired_value: Annotated[float, typer.Argument(ge=0.0)],
     percent_rate: Annotated[float, typer.Argument(ge=0.0)],
@@ -93,7 +93,7 @@ def investment_time(
     )
 
 
-@app.command()
+@app.command(no_args_is_help=True)
 def deflated_result(
     value: Annotated[float, typer.Argument(ge=0.0)],
     inflation_rate: Annotated[float, typer.Argument(ge=0.0)],
@@ -115,7 +115,7 @@ def deflated_result(
     )
 
 
-@app.command()
+@app.command(no_args_is_help=True)
 def payoff_years(
     initial_debt: Annotated[float, typer.Argument(ge=0.0)],
     interest_rate: Annotated[float, typer.Argument(ge=0.0)],
@@ -141,7 +141,7 @@ def payoff_years(
     )
 
 
-@app.command()
+@app.command(no_args_is_help=True)
 def payoff_minimum(
     initial_debt: Annotated[float, typer.Argument(ge=0.0)],
     interest_rate: Annotated[float, typer.Argument(ge=0.0)],
