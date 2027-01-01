@@ -50,7 +50,7 @@ def projection(
 
 @app.command()
 def data(
-    data_file: Annotated[typer.FileText, typer.Argument()] = "-",  # pyright: ignore[reportArgumentType]
+    data_file: Annotated[typer.FileText, typer.Argument()] = "-",  # type: ignore[assignment]  # pyright: ignore[reportArgumentType]
     title: Annotated[str | None, typer.Option()] = None,
 ) -> None:
     """Reads and plots a csv file to a line chart.
@@ -70,7 +70,7 @@ def data(
             try:
                 # Ignore any column after the first 2
                 time, value = (Decimal(str(cell)) for cell in row[:2])
-            except (ValueError, InvalidOperation):
+            except ValueError, InvalidOperation:
                 continue
 
             data_contents.append(Point2D(time, value))
