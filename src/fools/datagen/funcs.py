@@ -1,8 +1,12 @@
 """Functions for generating datasets for writing to csv files."""
 
+import csv
+from collections.abc import Sequence
 from decimal import Decimal
+from pathlib import Path
 
 from fools.calcs.interest import calc_compound_result
+from fools.models.numeric import RawNumeric
 from fools.models.point2d import Point2D
 
 
@@ -48,3 +52,32 @@ def generate_projection_data(
         )
         for year in years_to_plot
     ]
+
+
+def write_to_csv(data: Sequence[Point2D], file_path: Path) -> None:
+    """Writes a given 2D point dataset to a csv file.
+
+    Args:
+        data: The dataset to write
+        file_path: The path where to write the file to
+
+    Raises:
+        ValueError: When the file path is unresolvable or if the given file path
+            is not a csv
+    """
+    if file_path.suffix.lower() != ".csv":
+        raise ValueError(f"File path: {file_path} is not a csv file")
+
+    try:
+        resolved_path = file_path.resolve()
+    except (OSError, RuntimeError) as e:
+        raise ValueError(f"Unresolvable path: {file_path}") from e
+
+    prepared_dataset: list[dict[str, RawNumeric]] = [
+        {"time": p.x.value, "value": p.y.value} for p in data
+    ]
+
+    with open(resolved_path, "w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=prepared_dataset[0].keys())
+        writer.writeheader()
+        writer.writerows(prepared_dataset)
