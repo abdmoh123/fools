@@ -35,10 +35,10 @@ def compounded_result(
     """
     print_decimal_dp(
         calc_compound_result(
-            Decimal(initial_value),
-            Decimal(percent_rate),
-            Decimal(years),
-            Decimal(monthly_contribution),
+            Decimal(str(initial_value)),
+            Decimal(str(percent_rate)),
+            Decimal(str(years)),
+            Decimal(str(monthly_contribution)),
         )
     )
 
@@ -60,10 +60,10 @@ def monthly_target(
     """
     print_decimal_dp(
         calc_monthly_target(
-            Decimal(desired_target),
-            Decimal(percent_rate),
-            Decimal(years),
-            Decimal(initial_value),
+            Decimal(str(desired_target)),
+            Decimal(str(percent_rate)),
+            Decimal(str(years)),
+            Decimal(str(initial_value)),
         )
     )
 
@@ -85,10 +85,10 @@ def investment_time(
     """
     print(
         calc_investment_time(
-            Decimal(desired_value),
-            Decimal(percent_rate),
-            Decimal(initial_value),
-            Decimal(monthly_contribution),
+            Decimal(str(desired_value)),
+            Decimal(str(percent_rate)),
+            Decimal(str(initial_value)),
+            Decimal(str(monthly_contribution)),
         )
     )
 
@@ -107,7 +107,11 @@ def deflated_result(
         years: Number of years to deflate the input value to
     """
     print_decimal_dp(
-        deflate_value(Decimal(value), Decimal(inflation_rate), Decimal(years))
+        deflate_value(
+            Decimal(str(value)),
+            Decimal(str(inflation_rate)),
+            Decimal(str(years)),
+        )
     )
 
 
@@ -130,9 +134,9 @@ def payoff_years(
     """
     print_decimal_dp(
         calc_debt_payoff_years(
-            Decimal(initial_debt),
-            Decimal(interest_rate),
-            Decimal(monthly_payment),
+            Decimal(str(initial_debt)),
+            Decimal(str(interest_rate)),
+            Decimal(str(monthly_payment)),
         )
     )
 
@@ -152,6 +156,8 @@ def payoff_minimum(
     """
     print_decimal_dp(
         calc_debt_monthly_payments(
-            Decimal(initial_debt), Decimal(interest_rate), Decimal(years)
+            Decimal(str(initial_debt)),
+            Decimal(str(interest_rate)),
+            Decimal(str(years)),
         )
     )

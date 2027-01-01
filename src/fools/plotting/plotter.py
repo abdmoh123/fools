@@ -56,8 +56,8 @@ def plot_projection_line_graph(
         monthly_contribution: The monthly contribution to the investment,
             defaults to 0
     """
-    initial_value = initial_value or Decimal(0)
-    monthly_contribution = monthly_contribution or Decimal(0)
+    initial_value = initial_value or Decimal("0")
+    monthly_contribution = monthly_contribution or Decimal("0")
 
     x_width = years / (num_segments - 1)
     years_to_plot = [i * x_width for i in range(num_segments)]

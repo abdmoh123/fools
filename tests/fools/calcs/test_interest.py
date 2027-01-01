@@ -60,10 +60,8 @@ def test_calc_investment_time() -> None:
     initial_value = Decimal("0")
     monthly_contribution = Decimal("1000")
 
-    years = Decimal(
-        interest.calc_investment_time(
-            desired_value, percent_rate, initial_value, monthly_contribution
-        )
+    years = interest.calc_investment_time(
+        desired_value, percent_rate, initial_value, monthly_contribution
     )
     compound_result = interest.calc_compound_result(
         initial_value, percent_rate, years, monthly_contribution
@@ -97,7 +95,7 @@ def test_calc_debt_payoff_years() -> None:
     inflation_rate = Decimal("0.09")
     monthly_payment = Decimal("1000")
 
-    expected_years = 4
+    expected_years = Decimal("4")
     actual_years = interest.calc_debt_payoff_years(
         initial_debt, inflation_rate, monthly_payment
     )

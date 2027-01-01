@@ -29,9 +29,9 @@ def projection(
             defaults to 0
     """
     plot_projection_line_graph(
-        Decimal(percent_rate),
-        Decimal(years),
+        Decimal(str(percent_rate)),
+        Decimal(str(years)),
         num_segments,
-        Decimal(initial_value),
-        Decimal(monthly_contribution),
+        Decimal(str(initial_value)),
+        Decimal(str(monthly_contribution)),
     )

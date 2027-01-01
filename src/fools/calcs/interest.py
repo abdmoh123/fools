@@ -84,7 +84,7 @@ def calc_investment_time(
     percent_rate: Decimal,
     initial_value: Decimal,
     monthly_contribution: Decimal | None = None,
-) -> int:
+) -> Decimal:
     """Calculate how long to reach a desired target.
 
     Args:
@@ -99,14 +99,14 @@ def calc_investment_time(
     if monthly_contribution is None:
         monthly_contribution = Decimal("0")
 
-    years: int = -1
+    years = Decimal("-1")
     current_value = initial_value
     while current_value < desired_value:
         years += 1
         current_value = calc_compound_result(
             initial_value,
             percent_rate,
-            Decimal(years),
+            years,
             monthly_contribution=monthly_contribution,
         )
 
@@ -149,20 +149,20 @@ def calc_debt_payoff_years(
     # Check if the monthly payment is enough to even pay off the debt
     monthly_rate = (1 + inflation_rate) ** (Decimal("1") / Decimal("12")) - 1
     if monthly_payment <= initial_debt * monthly_rate:
-        return Decimal("inf")
+        return Decimal("Infinity")
 
-    years = 0
+    years = Decimal("0")
     current_debt = initial_debt
     while current_debt > 0:
         years += 1
         current_debt = calc_compound_result(
             initial_debt,
             inflation_rate,
-            Decimal(years),
+            years,
             monthly_contribution=-monthly_payment,
         )
 
-    return Decimal(years)
+    return years
 
 
 def calc_debt_monthly_payments(
