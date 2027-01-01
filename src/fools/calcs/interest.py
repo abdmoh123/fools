@@ -21,8 +21,7 @@ def calc_compound_result(
     Returns:
         The compound result of the investment
     """
-    if monthly_contribution is None:
-        monthly_contribution = Decimal("0")
+    monthly_contribution = monthly_contribution or Decimal("0")
 
     # Quick and fast calculation if no monthly deposits are made
     if monthly_contribution == 0:
@@ -63,10 +62,9 @@ def calc_monthly_target(
     Returns:
         The amount of money to pay per month in order to reach the desired value
     """
-    if initial_value is None:
-        initial_value = Decimal("0")
+    initial_value = initial_value or Decimal("0")
 
-    if initial_value > desired_target:
+    if initial_value >= desired_target:
         return Decimal("0")
 
     monthly_multiplier = (1 + percent_rate) ** (Decimal("1") / Decimal("12"))
@@ -96,8 +94,7 @@ def calc_investment_time(
     Returns:
         The number of years to reach the desired value
     """
-    if monthly_contribution is None:
-        monthly_contribution = Decimal("0")
+    monthly_contribution = monthly_contribution or Decimal("0")
 
     years = Decimal("-1")
     current_value = initial_value

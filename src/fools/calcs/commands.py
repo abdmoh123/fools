@@ -20,10 +20,10 @@ app = typer.Typer(no_args_is_help=True)
 
 @app.command()
 def compounded_result(
-    initial_value: Annotated[float, typer.Argument()],
-    percent_rate: Annotated[float, typer.Argument()],
-    years: Annotated[float, typer.Argument()],
-    monthly_contribution: Annotated[float, typer.Option()] = 0,
+    initial_value: Annotated[float, typer.Argument(ge=0.0)],
+    percent_rate: Annotated[float, typer.Argument(ge=0.0)],
+    years: Annotated[float, typer.Argument(ge=0.0)],
+    monthly_contribution: Annotated[float, typer.Option(ge=0.0)] = 0.0,
 ) -> None:
     """Compound interest calculator command.
 
@@ -45,10 +45,10 @@ def compounded_result(
 
 @app.command()
 def monthly_target(
-    desired_target: Annotated[float, typer.Argument()],
-    percent_rate: Annotated[float, typer.Argument()],
-    years: Annotated[float, typer.Argument()],
-    initial_value: Annotated[float, typer.Option()] = 0,
+    desired_target: Annotated[float, typer.Argument(ge=0.0)],
+    percent_rate: Annotated[float, typer.Argument(ge=0.0)],
+    years: Annotated[float, typer.Argument(ge=0.0)],
+    initial_value: Annotated[float, typer.Option(ge=0.0)] = 0.0,
 ) -> None:
     """Minimum monthly contributions target calculator command.
 
@@ -70,10 +70,10 @@ def monthly_target(
 
 @app.command()
 def investment_time(
-    desired_value: Annotated[float, typer.Argument()],
-    percent_rate: Annotated[float, typer.Argument()],
-    initial_value: Annotated[float, typer.Argument()],
-    monthly_contribution: Annotated[float, typer.Option()] = 0,
+    desired_value: Annotated[float, typer.Argument(ge=0.0)],
+    percent_rate: Annotated[float, typer.Argument(ge=0.0)],
+    initial_value: Annotated[float, typer.Argument(ge=0.0)],
+    monthly_contribution: Annotated[float, typer.Option(ge=0.0)] = 0.0,
 ) -> None:
     """Calculate how long to reach a desired target.
 
@@ -95,9 +95,9 @@ def investment_time(
 
 @app.command()
 def deflated_result(
-    value: Annotated[float, typer.Argument()],
-    inflation_rate: Annotated[float, typer.Argument()],
-    years: Annotated[float, typer.Argument()],
+    value: Annotated[float, typer.Argument(ge=0.0)],
+    inflation_rate: Annotated[float, typer.Argument(ge=0.0)],
+    years: Annotated[float, typer.Argument(ge=0.0)],
 ) -> None:
     """Deflates the current value of money to its past value.
 
@@ -117,9 +117,9 @@ def deflated_result(
 
 @app.command()
 def payoff_years(
-    initial_debt: Annotated[float, typer.Argument()],
-    interest_rate: Annotated[float, typer.Argument()],
-    monthly_payment: Annotated[float, typer.Argument()],
+    initial_debt: Annotated[float, typer.Argument(ge=0.0)],
+    interest_rate: Annotated[float, typer.Argument(ge=0.0)],
+    monthly_payment: Annotated[float, typer.Argument(ge=0.0)],
 ) -> None:
     """Calculate how many years it will take to pay off a debt.
 
@@ -143,9 +143,9 @@ def payoff_years(
 
 @app.command()
 def payoff_minimum(
-    initial_debt: Annotated[float, typer.Argument()],
-    interest_rate: Annotated[float, typer.Argument()],
-    years: Annotated[float, typer.Argument()],
+    initial_debt: Annotated[float, typer.Argument(ge=0.0)],
+    interest_rate: Annotated[float, typer.Argument(ge=0.0)],
+    years: Annotated[float, typer.Argument(ge=0.0)],
 ) -> None:
     """Calculate monthly payment required to pay off debt.
 
